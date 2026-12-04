@@ -6,99 +6,470 @@
     <title>D&D Hunter's Journal</title>
     <style>
         :root {
-            --hk-black: #0d0f14;
-            --hk-slate: #1c1f26;
-            --hk-blue: #3ea6ff;
-            --hk-white: #e0e0e0;
-            --hk-border: #444b59;
-            --hk-void: #12141a;
+            --void: #090b11;
+            --ink: #10141d;
+            --ink-light: #171d28;
+            --paper: #eef3f5;
+            --pale: #bfcbd3;
+            --pale-dim: #7f919c;
+            --blue: #87c6df;
+            --blue-bright: #c2e9f3;
+            --line: rgba(194, 233, 243, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Garamond', serif;
-            background-color: var(--hk-black);
-            color: var(--hk-white);
+            min-height: 100vh;
             margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            padding: 42px 24px 70px;
+            overflow-x: hidden;
+            font-family: Garamond, "Times New Roman", serif;
+            color: var(--paper);
+            background:
+                radial-gradient(ellipse at 50% 12%, rgba(96, 134, 158, 0.16), transparent 34%),
+                radial-gradient(ellipse at 10% 68%, rgba(61, 87, 111, 0.08), transparent 24%),
+                radial-gradient(ellipse at 88% 72%, rgba(61, 87, 111, 0.08), transparent 24%),
+                linear-gradient(180deg, #090b11 0%, #0c1017 55%, #07090e 100%);
         }
 
-        .container { width: 100%; max-width: 1200px; }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.22;
+            background-image:
+                repeating-linear-gradient(17deg, transparent 0 5px, rgba(255,255,255,0.012) 6px 7px),
+                repeating-linear-gradient(103deg, transparent 0 9px, rgba(255,255,255,0.008) 10px 11px);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 18px;
+            z-index: -1;
+            pointer-events: none;
+            border: 1px solid rgba(190, 221, 232, 0.055);
+            box-shadow:
+                inset 0 0 80px rgba(0, 0, 0, 0.72),
+                0 0 100px rgba(79, 119, 143, 0.06);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
 
         h1 {
-            font-size: 2.8rem;
-            letter-spacing: 5px;
-            text-transform: uppercase;
+            position: relative;
+            width: fit-content;
+            max-width: calc(100% - 40px);
+            margin: 0 auto 34px;
+            padding: 10px 58px 14px;
+            color: #f4f7f7;
+            font-size: clamp(2.2rem, 5vw, 4.1rem);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: 0.13em;
             text-align: center;
-            border-bottom: 2px solid var(--hk-border);
-            padding-bottom: 10px;
-            margin-bottom: 30px;
-            color: #fff;
-            text-shadow: 0 0 15px rgba(62, 166, 255, 0.4);
+            text-transform: uppercase;
+            text-shadow:
+                0 0 7px rgba(200, 238, 248, 0.65),
+                0 3px 18px rgba(120, 185, 211, 0.18);
         }
 
-        /* Search Bar */
+        h1::before,
+        h1::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 38px;
+            height: 38px;
+            border: 2px solid var(--pale-dim);
+            transform: translateY(-58%) rotate(45deg);
+            box-shadow:
+                inset 0 0 14px rgba(194, 233, 243, 0.12),
+                0 0 12px rgba(194, 233, 243, 0.08);
+        }
+
+        h1::before {
+            left: -3px;
+            border-right: 0;
+            border-bottom: 0;
+        }
+
+        h1::after {
+            right: -3px;
+            border-left: 0;
+            border-top: 0;
+        }
+
+        .filter-controls {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            width: min(880px, calc(100% - 32px));
+            margin: 0 auto 38px;
+        }
+
         .search-container {
-            width: 100%;
-            margin-bottom: 40px;
+            position: relative;
+            flex: 1;
+            min-width: 0;
             text-align: center;
         }
+
+        .search-container::before,
+        .search-container::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 7px;
+            height: 7px;
+            border: 1px solid var(--pale-dim);
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .search-container::before { left: -18px; }
+        .search-container::after { right: -18px; }
 
         #searchInput {
             width: 100%;
-            max-width: 500px;
-            background: var(--hk-void);
-            border: 1px solid var(--hk-blue);
-            color: white;
-            padding: 15px;
-            border-radius: 30px;
-            font-family: inherit;
-            font-size: 1.2rem;
-            text-align: center;
+            height: 48px;
+            padding: 8px 24px 10px;
+            border: 0;
+            border-top: 1px solid rgba(194, 233, 243, 0.42);
+            border-bottom: 1px solid rgba(194, 233, 243, 0.42);
+            border-radius: 50%;
             outline: none;
-            transition: 0.3s;
+            background:
+                linear-gradient(90deg, transparent, rgba(194, 233, 243, 0.035) 25%, rgba(194, 233, 243, 0.035) 75%, transparent),
+                rgba(4, 7, 12, 0.6);
+            color: var(--paper);
+            font-family: inherit;
+            font-size: 1.12rem;
+            letter-spacing: 0.12em;
+            text-align: center;
+            box-shadow:
+                inset 0 8px 20px rgba(0, 0, 0, 0.42),
+                0 0 18px rgba(106, 168, 194, 0.055);
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        #searchInput::placeholder {
+            color: var(--pale-dim);
+            opacity: 0.9;
         }
 
         #searchInput:focus {
-            box-shadow: 0 0 20px var(--hk-blue);
+            border-color: var(--blue-bright);
+            box-shadow:
+                inset 0 8px 20px rgba(0, 0, 0, 0.42),
+                0 0 20px rgba(151, 209, 231, 0.18);
         }
 
-        /* Table Styling */
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            background: var(--hk-slate); 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        .area-filter {
+            display: grid;
+            gap: 5px;
+            min-width: 220px;
+            color: var(--pale-dim);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        #areaFilter {
+            width: 100%;
+            height: 42px;
+            padding: 0 32px 0 12px;
+            border: 1px solid rgba(194, 233, 243, 0.3);
+            border-radius: 2px;
+            background: #0c1119;
+            color: var(--paper);
+            font: 1rem Garamond, "Times New Roman", serif;
+            letter-spacing: 0.04em;
+        }
+
+        #areaFilter:focus-visible {
+            border-color: var(--blue-bright);
+            outline: 1px solid rgba(194, 233, 243, 0.35);
+            box-shadow: 0 0 16px rgba(151, 209, 231, 0.14);
+        }
+
+        table {
+            width: 100%;
+            border-spacing: 0;
+            border-collapse: separate;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(16, 20, 29, 0.97), rgba(10, 13, 19, 0.97)),
+                var(--ink);
+            border: 1px solid rgba(194, 233, 243, 0.24);
+            box-shadow:
+                0 28px 70px rgba(0, 0, 0, 0.55),
+                inset 0 0 38px rgba(104, 151, 175, 0.045),
+                0 0 0 7px rgba(194, 233, 243, 0.018);
+            clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
         }
 
         th {
-            background-color: var(--hk-void);
-            color: var(--hk-blue);
+            padding: 17px 10px 15px;
+            border-bottom: 1px solid rgba(194, 233, 243, 0.28);
+            background:
+                linear-gradient(180deg, rgba(194, 233, 243, 0.065), rgba(194, 233, 243, 0.012)),
+                #0b0e14;
+            color: var(--blue-bright);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            padding: 20px 15px;
-            border-bottom: 2px solid var(--hk-border);
-            font-size: 0.9rem;
-            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(194, 233, 243, 0.24);
         }
 
-        td { 
-            padding: 15px; 
-            text-align: center; 
-            border-bottom: 1px solid var(--hk-border); 
-            font-size: 1.1rem;
+        td {
+            padding: 12px 10px;
+            border-right: 1px solid rgba(194, 233, 243, 0.035);
+            border-bottom: 1px solid var(--line);
+            color: #cbd5d8;
+            font-size: 1.02rem;
+            line-height: 1.15;
+            text-align: center;
         }
 
-        tr:hover {
-            background-color: rgba(62, 166, 255, 0.05);
+        td:last-child,
+        th:last-child {
+            border-right: 0;
         }
 
-        .name-col { 
-            font-weight: bold; 
-            color: #fff; 
-            text-align: left; 
-            font-size: 1.2rem;
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        tbody tr {
+            transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(194, 233, 243, 0.018);
+        }
+
+        tbody tr:hover {
+            background:
+                linear-gradient(90deg, transparent, rgba(151, 209, 231, 0.12), transparent),
+                rgba(194, 233, 243, 0.035);
+            box-shadow: inset 3px 0 var(--blue), inset -3px 0 var(--blue);
+        }
+
+        tbody tr:hover td {
+            color: #eff8f9;
+        }
+
+        .name-col {
+            color: #edf2f2;
+            font-size: 1.08rem;
+            font-weight: 700;
+            letter-spacing: 0.015em;
+            text-align: left;
+            text-shadow: 0 0 8px rgba(194, 233, 243, 0.08);
+        }
+
+        .quick-access {
+            margin-bottom: 24px;
+            padding: 18px 20px 20px;
+            border: 1px solid rgba(194, 233, 243, 0.22);
+            background:
+                linear-gradient(135deg, rgba(194, 233, 243, 0.04), transparent 35%),
+                rgba(7, 10, 15, 0.72);
+            box-shadow:
+                inset 0 0 30px rgba(104, 151, 175, 0.035),
+                0 18px 44px rgba(0, 0, 0, 0.28);
+            clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+        }
+
+        .quick-access-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .quick-access h2 {
+            margin: 0;
+            color: var(--blue-bright);
+            font-size: 1rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(194, 233, 243, 0.2);
+        }
+
+        .quick-empty {
+            color: var(--pale-dim);
+            font-size: 0.96rem;
+            letter-spacing: 0.04em;
+        }
+
+        .quick-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .quick-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4px 12px;
+            min-height: 68px;
+            padding: 11px 38px 10px 12px;
+            border: 1px solid rgba(194, 233, 243, 0.13);
+            background: linear-gradient(90deg, rgba(194, 233, 243, 0.055), rgba(194, 233, 243, 0.012));
+        }
+
+        .quick-card-name {
+            grid-column: 1 / -1;
+            overflow: hidden;
+            color: #eff8f9;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .quick-card-stats {
+            color: var(--pale);
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+        }
+
+        .quick-details {
+            grid-column: 1 / -1;
+            margin-top: 5px;
+            border-top: 1px solid rgba(194, 233, 243, 0.12);
+        }
+
+        .quick-details summary {
+            padding: 8px 0 2px;
+            color: var(--blue);
+            cursor: pointer;
+            font-size: 0.84rem;
+            letter-spacing: 0.06em;
+            list-style-position: inside;
+        }
+
+        .quick-details summary:hover,
+        .quick-details summary:focus-visible {
+            color: var(--blue-bright);
+            outline: none;
+        }
+
+        .quick-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 5px 12px;
+            margin: 8px 0 2px;
+        }
+
+        .quick-stat {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--pale);
+            font-size: 0.84rem;
+        }
+
+        .quick-stat dt {
+            color: var(--pale-dim);
+        }
+
+        .quick-stat dd {
+            margin: 0;
+            color: var(--paper);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .quick-remove {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border: 1px solid rgba(194, 233, 243, 0.22);
+            border-radius: 50%;
+            background: rgba(7, 10, 15, 0.8);
+            color: var(--blue-bright);
+            cursor: pointer;
+            font-family: inherit;
+            line-height: 20px;
+        }
+
+        .quick-remove:hover,
+        .quick-remove:focus-visible {
+            border-color: var(--blue-bright);
+            box-shadow: 0 0 12px rgba(151, 209, 231, 0.22);
+            outline: none;
+        }
+
+        .quick-check {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #9bd0df;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding: 28px 10px 50px;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .search-container,
+            .area-filter {
+                width: 100%;
+            }
+
+            .area-filter {
+                min-width: 0;
+            }
+
+            h1 {
+                padding-right: 24px;
+                padding-left: 24px;
+                letter-spacing: 0.08em;
+            }
+
+            h1::before,
+            h1::after {
+                width: 24px;
+                height: 24px;
+            }
+
+            .container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 760px;
+            }
+
+            th {
+                padding: 14px 7px 12px;
+            }
+
+            td {
+                padding: 10px 7px;
+            }
         }
     </style>
 </head>
@@ -107,13 +478,50 @@
 <div class="container">
     <h1>D&D Hunter's Journal</h1>
 
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search the Bestiary..." onkeyup="searchTable()">
+    <div class="filter-controls">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search the Bestiary..." onkeyup="searchTable()">
+        </div>
+        <label class="area-filter" for="areaFilter">
+            Filter by area
+            <select id="areaFilter" onchange="searchTable()">
+                <option value="All">All Areas</option>
+                <option value="Crossroads">Crossroads</option>
+                <option value="Dirtmouth">Dirtmouth</option>
+                <option value="Greenpath">Greenpath</option>
+                <option value="Fog Canyon">Fog Canyon</option>
+                <option value="Fungal Wastes">Fungal Wastes</option>
+                <option value="City of Tears">City of Tears</option>
+                <option value="Crystal Peak">Crystal Peak</option>
+                <option value="Resting Grounds">Resting Grounds</option>
+                <option value="Royal Waterways">Royal Waterways</option>
+                <option value="Ancient Basin">Ancient Basin</option>
+                <option value="Deepnest">Deepnest</option>
+                <option value="Kingdom's Edge">Kingdom's Edge</option>
+                <option value="The Hive">The Hive</option>
+                <option value="Queen's Gardens">Queen's Gardens</option>
+                <option value="Howling Cliffs">Howling Cliffs</option>
+                <option value="White Palace">White Palace</option>
+                <option value="The Abyss">The Abyss</option>
+                <option value="Black Egg Temple">Black Egg Temple</option>
+                <option value="Godhome">Godhome</option>
+                <option value="Other / Unknown">Other / Unknown</option>
+            </select>
+        </label>
     </div>
+
+    <section class="quick-access" aria-labelledby="quick-access-title">
+        <div class="quick-access-header">
+            <h2 id="quick-access-title">Quick Access</h2>
+            <span id="quickCount" class="quick-card-stats"></span>
+        </div>
+        <div id="quickList" class="quick-list"></div>
+    </section>
 
     <table id="beastTable">
         <thead>
             <tr>
+                <th aria-label="Quick access"></th>
                 <th>ID</th>
                 <th style="text-align: left;">Name</th>
                 <th>CR</th>
@@ -2321,21 +2729,246 @@
 </div>
 
 <script>
+    const quickStorageKey = "hollow-knight-dnd-quick-access";
+    const enemyAreaRanges = [
+        { start: 1, end: 23, areas: ["Crossroads"] },
+        { start: 24, end: 35, areas: ["Greenpath"] },
+        { start: 36, end: 38, areas: ["Fog Canyon"] },
+        { start: 39, end: 49, areas: ["Fungal Wastes"] },
+        { start: 50, end: 65, areas: ["City of Tears"] },
+        { start: 66, end: 74, areas: ["Royal Waterways"] },
+        { start: 75, end: 81, areas: ["Crystal Peak"] },
+        { start: 82, end: 98, areas: ["Deepnest"] },
+        { start: 99, end: 105, areas: ["Ancient Basin"] },
+        { start: 106, end: 111, areas: ["The Hive"] },
+        { start: 112, end: 128, areas: ["Kingdom's Edge"] }
+    ];
+    const specialEnemyAreas = {
+        "019": ["Crossroads", "Dirtmouth"],
+        "020": ["Crossroads", "Dirtmouth"],
+        "034": ["Greenpath", "Fog Canyon"],
+        "035": ["Greenpath", "Fog Canyon"],
+        "129": ["Resting Grounds", "Godhome"],
+        "130": ["Howling Cliffs", "Godhome"],
+        "131": ["Fungal Wastes", "Godhome"],
+        "132": ["Queen's Gardens", "Godhome"],
+        "133": ["Greenpath", "Godhome"],
+        "134": ["Deepnest", "Godhome"],
+        "135": ["Kingdom's Edge", "Godhome"],
+        "136": ["White Palace"],
+        "137": ["White Palace"],
+        "138": ["White Palace"],
+        "139": ["The Abyss"],
+        "140": ["The Abyss"],
+        "141": ["Greenpath"],
+        "142": ["Black Egg Temple"],
+        "143": ["White Palace", "Godhome"],
+        "144": ["Black Egg Temple", "Godhome"],
+        "145": ["Dirtmouth", "Godhome"],
+        "146": ["Dirtmouth", "Godhome"],
+        "147": ["Royal Waterways", "Godhome"],
+        "148": ["Dirtmouth", "Godhome"],
+        "149": ["Kingdom's Edge"],
+        "150": ["Kingdom's Edge"],
+        "151": ["Kingdom's Edge"],
+        "152": ["Greenpath", "Godhome"],
+        "153": ["Kingdom's Edge", "Dirtmouth", "Godhome"],
+        "154": ["Dirtmouth", "Godhome"],
+        "155": ["Other / Unknown"]
+    };
+
+    function areasForEnemy(id) {
+        if (specialEnemyAreas[id]) {
+            return specialEnemyAreas[id];
+        }
+
+        const numericId = Number(id);
+        const range = enemyAreaRanges.find(area => numericId >= area.start && numericId <= area.end);
+        return range ? range.areas : ["Other / Unknown"];
+    }
+
+    function getSelectedEnemies() {
+        try {
+            return JSON.parse(localStorage.getItem(quickStorageKey)) || [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveSelectedEnemies(enemies) {
+        localStorage.setItem(quickStorageKey, JSON.stringify(enemies));
+        renderQuickAccess();
+        syncEnemyCheckboxes();
+    }
+
+    function enemyFromRow(row) {
+        const cells = row.getElementsByTagName("td");
+        const headers = Array.from(document.querySelectorAll("#beastTable thead th"));
+        const statValues = {};
+
+        headers.forEach((header, index) => {
+            const label = header.textContent.trim();
+            if (label && label !== "ID" && label !== "Name" && cells[index]) {
+                statValues[label] = cells[index].textContent.trim();
+            }
+        });
+
+        return {
+            id: row.dataset.enemyId || cells[1].textContent.trim(),
+            name: row.querySelector(".name-col").textContent.trim(),
+            stats: statValues
+        };
+    }
+
+    function syncEnemyCheckboxes() {
+        const selected = getSelectedEnemies();
+        const selectedIds = new Set(selected.map(enemy => enemy.id));
+
+        document.querySelectorAll("#beastTable tbody tr").forEach(row => {
+            const checkbox = row.querySelector(".quick-check");
+            if (checkbox) {
+                checkbox.checked = selectedIds.has(row.dataset.enemyId);
+            }
+        });
+    }
+
+    function toggleEnemy(row, checkbox) {
+        const selected = getSelectedEnemies();
+        const enemy = enemyFromRow(row);
+
+        if (checkbox.checked) {
+            if (!selected.some(item => item.id === enemy.id)) {
+                selected.push(enemy);
+            }
+        } else {
+            const remaining = selected.filter(item => item.id !== enemy.id);
+            saveSelectedEnemies(remaining);
+            return;
+        }
+
+        saveSelectedEnemies(selected);
+    }
+
+    function removeEnemy(enemyId) {
+        const remaining = getSelectedEnemies().filter(enemy => enemy.id !== enemyId);
+        saveSelectedEnemies(remaining);
+    }
+
+    function renderQuickAccess() {
+        const quickList = document.getElementById("quickList");
+        const quickCount = document.getElementById("quickCount");
+        const enemies = getSelectedEnemies().map(enemy => {
+            const row = Array.from(document.querySelectorAll("#beastTable tbody tr"))
+                .find(item => item.dataset.enemyId === enemy.id);
+            return row ? enemyFromRow(row) : enemy;
+        });
+
+        quickCount.textContent = enemies.length === 1
+            ? "1 enemy"
+            : `${enemies.length} enemies`;
+
+        if (enemies.length === 0) {
+            quickList.innerHTML = '<div class="quick-empty">Check an enemy to add it here.</div>';
+            return;
+        }
+
+        quickList.replaceChildren();
+
+        enemies.forEach(enemy => {
+            const card = document.createElement("article");
+            card.className = "quick-card";
+
+            const removeButton = document.createElement("button");
+            removeButton.className = "quick-remove";
+            removeButton.type = "button";
+            removeButton.setAttribute("aria-label", `Remove ${enemy.name}`);
+            removeButton.textContent = "×";
+            removeButton.addEventListener("click", () => removeEnemy(enemy.id));
+
+            const name = document.createElement("div");
+            name.className = "quick-card-name";
+            name.textContent = enemy.name;
+
+            const stats = enemy.stats || {
+                CR: enemy.cr,
+                AC: enemy.ac,
+                HP: enemy.hp
+            };
+            const preview = document.createElement("div");
+            preview.className = "quick-card-stats";
+            preview.textContent = ["CR", "AC", "HP"]
+                .filter(label => stats[label] !== undefined)
+                .map(label => `${label} ${stats[label]}`)
+                .join("   ");
+
+            const details = document.createElement("details");
+            details.className = "quick-details";
+            const summary = document.createElement("summary");
+            summary.textContent = "View all stats";
+            const statGrid = document.createElement("dl");
+            statGrid.className = "quick-stats-grid";
+
+            Object.entries(stats).forEach(([label, value]) => {
+                const stat = document.createElement("div");
+                stat.className = "quick-stat";
+                const term = document.createElement("dt");
+                term.textContent = label;
+                const description = document.createElement("dd");
+                description.textContent = value;
+                stat.append(term, description);
+                statGrid.appendChild(stat);
+            });
+
+            details.append(summary, statGrid);
+            card.append(removeButton, name, preview, details);
+            quickList.appendChild(card);
+        });
+    }
+
+    function initializeEnemyCheckboxes() {
+        document.querySelectorAll("#beastTable tbody tr").forEach(row => {
+            const cells = row.getElementsByTagName("td");
+            if (cells.length === 0) {
+                return;
+            }
+
+            row.dataset.enemyId = cells[0].textContent.trim();
+            row.dataset.areas = areasForEnemy(row.dataset.enemyId).join("|");
+
+            const checkCell = document.createElement("td");
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "quick-check";
+            checkCell.appendChild(checkbox);
+            row.insertBefore(checkCell, row.firstChild);
+
+            const enemy = enemyFromRow(row);
+            checkbox.setAttribute("aria-label", `Add ${enemy.name} to quick access`);
+            checkbox.addEventListener("change", () => toggleEnemy(row, checkbox));
+        });
+
+        renderQuickAccess();
+        syncEnemyCheckboxes();
+    }
+
     function searchTable() {
         const input = document.getElementById("searchInput");
         const filter = input.value.toUpperCase();
+        const selectedArea = document.getElementById("areaFilter").value;
         const table = document.getElementById("beastTable");
         const tr = table.getElementsByTagName("tr");
 
         for (let i = 1; i < tr.length; i++) {
-            const nameCell = tr[i].getElementsByTagName("td")[1]; // Name
-            const idCell = tr[i].getElementsByTagName("td")[0];   // ID
+            const nameCell = tr[i].querySelector(".name-col");
+            const idCell = tr[i].getElementsByTagName("td")[1];
             
             if (nameCell || idCell) {
                 const nameText = nameCell.textContent || nameCell.innerText;
                 const idText = idCell.textContent || idCell.innerText;
+                const matchesArea = selectedArea === "All"
+                    || tr[i].dataset.areas.split("|").includes(selectedArea);
                 
-                if (nameText.toUpperCase().indexOf(filter) > -1 || idText.toUpperCase().indexOf(filter) > -1) {
+                if ((nameText.toUpperCase().indexOf(filter) > -1 || idText.toUpperCase().indexOf(filter) > -1) && matchesArea) {
                     tr[i].style.display = "";
                 } else {
                     tr[i].style.display = "none";
@@ -2343,6 +2976,8 @@
             }
         }
     }
+
+    initializeEnemyCheckboxes();
 </script>
 
 </body>

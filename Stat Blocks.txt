@@ -1,0 +1,156 @@
+Name                    CR    AC    HP    STR   DEX   CON   INT   WIS   CHA   SPD   HIT
+Crawlid                 0     10    5     6     10    12    2     8     5     25    +2
+Vengefly                1/8   12    10    8     14    10    3     10    6     35    +4
+Vengefly King           2     13    75    16    14    14    4     10    7     45    +5
+Gruzzer                 1/8   10    8     8     10    11    2     8     4     25    +2
+Gruz Mother             1     11    60    16    10    16    3     8     6     35    +5
+Tiktik                  0     10    5     6     10    10    2     8     5     20    +2
+Aspid Hunter            1/2   13    15    10    16    12    4     10    6     30    +5
+Aspid Mother            1     11    35    12    12    14    4     10    6     30    +3
+Aspid Hatchling         0     12    4     4     14    10    2     8     4     35    +4
+Goam                    3     20    —     22    6     20    2     10    5     0     +8
+Wandering Husk          1/8   10    15    11    10    12    3     6     4     25    +2
+Husk Hornhead           1/4   11    15    13    10    12    3     6     4     25    +3
+Leaping Husk            1/4   12    15    12    14    12    3     6     4     30    +4
+Husk Bully              1/4   11    20    14    10    12    3     6     4     20    +4
+Husk Warrior            1/2   13    25    13    12    12    4     8     6     30    +3
+Husk Guard              1     14    65    16    10    14    6     10    8     30    +5
+Entombed Husk           1     12    45    15    8     16    3     8     5     25    +4
+False Knight            4     16    120   18    8     16    4     10    8     25    +6
+Maggot                  0     10    1     4     10    8     10    10    10    25    +-1
+Menderbug               0     12    2     6     14    10    12    12    12    30    +4
+Lifeseed                0     10    1     2     16    10    2     10    10    40    +-2
+Baldur                  1/2   18    20    14    8     16    2     10    5     20    +4
+Elder Baldur            2     19    60    16    8     18    3     12    6     20    +5
+Mosscreep               1/8   11    10    8     12    11    4     10    7     30    +3
+Mossfly                 1/4   12    12    8     14    10    4     10    7     30    +4
+Mosskin                 1/4   11    15    11    12    12    6     10    8     30    +3
+Volatile Mosskin        1/2   11    15    11    12    12    6     10    8     30    +3
+Moss Charger            1/2   12    20    13    14    12    4     10    6     20    +4
+Massive Moss Charger    1     13    80    16    14    16    4     10    6     20    +5
+Moss Knight             2     16    50    16    10    14    8     12    10    25    +5
+Mossy Vagabond          1/2   11    25    12    10    14    6     10    8     25    +3
+Durandoo                1     18    40    16    8     16    2     10    5     20    +5
+Duranda                 1     18    30    14    12    14    2     10    5     20    +4
+Aluba                   0     12    5     2     16    10    2     12    12    40    +-2
+Charged Lumafly         1/4   13    5     2     18    10    2     10    5     40    +-2
+Uoma                    1/8   10    8     2     10    10    2     10    5     25    +-2
+Ooma                    1     10    10    2     10    10    2     10    5     25    +-2
+Uumuu                   5     15    150   10    10    20    12    14    10    25    +3
+Ambloom                 1/4   10    18    6     10    14    2     8     5     25    +2
+Fungling                1/8   10    8     6     10    10    2     8     5     25    +2
+Fungoon                 1/4   11    15    10    12    12    2     8     5     30    +3
+Sporg                   1/2   12    25    10    8     16    2     10    5     25    +2
+Fungified Husk          1/2   11    25    12    10    14    3     6     4     25    +3
+Shrumeling              0     10    5     6     10    10    4     8     5     25    +2
+Shrumal Warrior         1/2   12    25    14    12    12    6     10    8     30    +4
+Shrumal Ogre            2     13    75    18    8     16    4     10    6     20    +6
+Mantis Youth            1/4   14    15    10    18    10    10    12    10    40    +6
+Mantis Warrior          1/2   15    25    12    16    12    10    12    10    40    +5
+Mantis Lords            4     17    100   14    20    14    14    16    14    45    +7
+Husk Sentry             1/2   15    25    14    12    14    6     10    8     30    +4
+Heavy Sentry            1     16    45    16    10    16    6     10    8     25    +5
+Winged Sentry           1/2   14    20    12    16    12    6     10    8     40    +5
+Lance Sentry            1     15    35    14    14    14    6     10    8     30    +4
+Mistake                 1/4   10    12    8     12    12    4     8     5     30    +3
+Folly                   1/2   11    15    8     14    12    4     10    6     30    +4
+Soul Twister            3     13    40    8     16    12    18    14    12    35    +5
+Soul Warrior            4     16    110   16    18    14    14    14    14    35    +6
+Soul Master             7     15    180   12    18    16    20    16    16    35    +7
+Husk Dandy              1/4   11    15    10    12    12    10    10    12    30    +3
+Cowardly Husk           1/8   10    10    8     14    10    6     8     8     30    +4
+Gluttonous Husk         1     11    55    17    8     18    4     8     6     25    +5
+Gorgeous Husk           0     10    30    8     8     12    10    10    20    25    +1
+Great Husk Sentry       3     17    95    18    10    16    6     10    8     25    +6
+Watcher Knight          5     18    105   18    12    18    6     10    8     30    +7
+The Collector           5     15    140   14    20    16    14    12    18    40    +8
+Belfly                  1     12    5     10    16    10    2     8     4     40    +5
+Pilflip                 1/2   13    25    13    14    14    4     10    5     30    +4
+Hwurmp                  1/2   11    30    14    10    16    2     8     5     25    +4
+Bluggsac                0     10    20    6     6     14    2     6     4     0     +0
+Dung Defender           5     16    150   20    14    18    14    14    16    20    +8
+Flukefey                1/4   12    12    10    14    10    2     8     4     30    +4
+Flukemon                1     11    40    15    10    16    3     8     4     25    +4
+Flukemunga              3     13    90    20    10    20    2     8     4     20    +7
+Flukemarm               4     12    130   18    8     18    4     10    8     20    +6
+Shardmite               1/4   15    15    12    10    14    2     8     4     25    +3
+Glimback                1     17    45    16    8     16    2     10    5     20    +5
+Crystal Hunter          1     13    25    10    16    12    4     10    6     35    +5
+Crystal Crawler         1/2   18    20    10    12    14    2     10    5     30    +3
+Husk Miner              1/4   11    20    14    10    13    4     8     6     25    +4
+Crystallised Husk       1     14    35    15    10    14    4     8     6     25    +4
+Crystal Guardian        4     15    110   16    14    18    8     12    10    30    +5
+Furious Vengefly        1/2   12    20    10    16    12    4     10    6     40    +5
+Volatile Gruzzer        1/2   10    15    10    12    12    4     8     5     30    +3
+Violent Husk            1     11    30    16    12    14    4     6     4     30    +5
+Slobbering Husk         1/2   10    25    14    10    14    3     6     4     25    +4
+Dirtcarver              1/2   12    20    13    14    12    2     10    5     30    +4
+Carver Hatcher          1     13    45    15    14    14    4     10    6     30    +4
+Garpede                 4     22    —     24    6     22    2     10    5     0     +9
+Corpse Creeper          1     13    35    14    16    14    4     10    4     35    +5
+Deepling                1/4   12    12    8     14    11    2     8     4     30    +4
+Deephunter              1/2   13    20    12    16    12    4     10    6     35    +5
+Little Weaver           1/2   14    18    10    18    12    6     12    8     40    +6
+Stalking Devout         3     18    85    18    12    16    6     14    7     30    +6
+Nosk                    6     15    160   18    20    18    12    14    16    40    +8
+Shadow Creeper          1/2   13    25    12    16    12    4     10    5     35    +5
+Lesser Mawlek           1     13    45    16    10    16    4     10    6     25    +5
+Mawlurk                 2     12    70    18    6     18    3     10    5     20    +6
+Brooding Mawlek         3     15    95    18    10    18    4     10    6     20    +6
+Lightseed               0     10    1     2     16    8     2     10    5     40    +-2
+Infected Balloon        1/4   10    5     6     14    8     2     8     4     35    +0
+Broken Vessel           5     15    140   16    18    16    6     10    8     35    +7
+Boofly                  1/2   10    35    14    10    16    2     10    6     25    +4
+Primal Aspid            2     14    35    10    18    12    6     12    8     35    +6
+Hopper                  1/2   12    25    14    14    14    4     10    6     30    +4
+Great Hopper            3     13    90    19    14    18    4     10    6     30    +6
+Grub Mimic              1     13    45    16    14    14    6     12    10    30    +5
+Hiveling                1/8   12    10    8     14    10    4     10    8     35    +1
+Hive Soldier            1/2   13    25    14    16    12    4     10    8     40    +5
+Hive Guardian           2     12    75    18    10    18    4     10    8     25    +6
+Husk Hive               1     11    50    16    8     16    4     10    8     25    +5
+Hive Knight             6     17    160   18    20    16    12    14    14    40    +8
+Spiny Husk              1     13    35    14    14    14    4     10    6     30    +4
+Loodle                  1/2   13    20    12    16    12    4     10    6     35    +5
+Mantis Petra            2     14    40    12    18    14    10    12    12    35    +6
+Mantis Traitor          2     15    50    16    16    14    8     10    8     35    +5
+Traitor Lord            8     16    220   22    18    20    10    14    12    35    +9
+Sharp Baldur            1     18    35    16    10    16    4     10    6     25    +5
+Armoured Squit          1     15    30    12    18    12    6     10    8     35    +6
+Battle Obble            1     13    35    12    16    14    4     10    8     35    +5
+Oblobble                4     14    120   18    14    18    6     12    12    30    +6
+Shielded Fool           1     17    45    16    12    14    8     10    10    30    +5
+Sturdy Fool             1     14    55    18    12    16    8     10    10    30    +6
+Winged Fool             1     13    40    14    16    14    8     10    10    40    +5
+Heavy Fool              3     15    100   20    10    18    8     10    10    25    +7
+Death Loodle            1     14    35    14    18    14    4     10    6     35    +6
+Volt Twister            3     13    45    10    16    14    18    14    12    35    +5
+God Tamer               6     18    150   20    16    18    14    14    14    35    +8
+Pale Lurker             2     16    60    14    20    14    10    14    12    45    +7
+Xero                    4     15    110   12    18    14    14    16    16    35    +6
+Gorb                    3     14    90    10    16    14    20    16    14    35    +5
+Elder Hu                4     14    120   12    16    16    18    18    16    35    +5
+Marmu                   3     14    100   18    14    16    10    12    14    30    +6
+No Eyes                 4     13    110   10    14    16    14    18    18    30    +4
+Galien                  5     15    135   16    18    16    12    16    16    35    +7
+Markoth                 7     17    160   14    20    16    18    20    18    40    +8
+Wingmould               0     20    1     2     18    10    2     10    5     0     +-2
+Royal Retainer          0     10    5     8     10    10    12    12    12    25    +2
+Kingsmould              5     18    120   20    14    18    12    14    10    30    +8
+Sibling                 1/2   12    15    10    14    10    6     12    8     30    +4
+Void Tendrils           5     22    —     24    10    22    2     10    5     0     +10
+Hornet (Protector)      3     14    75    14    22    14    16    16    18    45    +8
+Hornet (Sentinel)       8     17    185   14    22    14    16    16    18    45    +9
+The Hollow Knight       12    19    450   20    22    20    14    16    18    40    +10
+Pure Vessel             18    22    450   22    24    22    16    18    20    40    +13
+The Radiance            23    20    600   18    24    22    24    22    24    40    +14
+Grimm                   11    18    240   14    22    18    18    18    22    40    +10
+Nightmare King          20    21    550   16    26    20    20    20    24    40    +14
+White Defender          10    18    280   22    16    22    14    16    18    35    +10
+Grey Prince Zote        10    16    300   20    14    20    14    10    20    30    +9
+Winged Zoteling         1/2   13    20    12    16    12    6     10    10    35    +5
+Hopping Zoteling        1/2   12    25    14    14    14    6     10    10    30    +4
+Volatile Zoteling       1     10    5     10    14    10    2     8     4     30    +4
+Paintmaster Sheo        12    18    320   18    20    18    16    16    18    40    +9
+Nailmasters Oro/Mato    10    18    250   20    18    20    14    14    14    35    +9
+Sly                     14    20    280   16    24    16    18    18    16    40    +12
